@@ -6,7 +6,8 @@ import random
 app=FastAPI()
 
 @app.get("/document_service/{doc_id}")
-async def document_service(doc_id:int):
+async def document_service(doc_id:int,number:int ):
+    
     if doc_id < 1 or doc_id >500:
         raise HTTPException(status_code=404,detail="Document not fount")
     
